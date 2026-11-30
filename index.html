@@ -65,6 +65,8 @@
   }
 
   /* left rail */
+  .rail { grid-column: 1; grid-row: 1; }
+  .main { grid-column: 2; grid-row: 1; }
   .rail {
     background: var(--ice-deep);
     border-right: 3px solid var(--rink);
@@ -114,7 +116,8 @@
     margin-top: 2.4mm; font-family: var(--display); font-weight: 600; font-stretch: 100%;
     font-size: 10pt; color: var(--rink); letter-spacing: 0; white-space: nowrap;
   }
-  .role i { font-style: normal; color: var(--goal); padding: 0 1.2mm; }
+  .sep { display: inline-block; width: .32em; height: .32em; border-radius: 50%; background: currentColor; vertical-align: middle; margin: 0 .45em; opacity: .7; }
+  .role .sep { background: var(--goal); opacity: 1; margin: 0 .6em; }
   .summary { margin-top: 3.2mm; font-size: 9.4pt; line-height: 1.45; max-width: 64ch; }
   .summary strong { font-weight: 650; }
 
@@ -175,7 +178,7 @@
     .bar { margin: 16px 16px 12px; }
     .bar span { display: none; }
     .sheet { width: auto; height: auto; margin: 0 0 24px; grid-template-columns: minmax(0, 1fr); box-shadow: none; }
-    .rail, .main { min-width: 0; }
+    .rail, .main { min-width: 0; grid-column: auto; grid-row: auto; }
     .rail { display: contents; }
     .faceoff { order: 0; margin: 12px auto 4px; }
     .main { order: 1; padding: 20px 16px 32px; gap: 26px; }
@@ -213,6 +216,107 @@
 </div>
 
 <main class="sheet">
+
+  <div class="main">
+    <header>
+      <h1 class="name">Egor Filin</h1>
+      <p class="role">AI-Native Technical Generalist <i class="sep"></i> Senior Game Designer <i class="sep"></i> Product Owner</p>
+      <p class="summary"><strong>Senior game designer and product owner</strong> who takes games and products from idea to release. AI-first since ChatGPT launched in 2022, <strong>Claude Code every day for 2+ years</strong>. 10+ years in game dev, 100+ games and concepts, 50+ playable ads at Sett, and three AI products built and launched solo, including a full-stack RAG SaaS on Next.js and Postgres in production.</p>
+      <a class="folio" href="https://egorfilin.github.io/portfolio/">
+        <span><b>Portfolio</b>games, apps and AI products with video</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">AI Technical Generalist <span><i class="sep"></i>Sett</span></h3>
+          <span class="when">Mar 2026 - present <i class="sep"></i> Remote</span>
+        </div>
+        <p class="lede">Playable ads (interactive HTML5 games) for top mobile and social casino publishers.</p>
+        <ul>
+          <li>Ship 50+ playables end to end: brief, gameplay, art, code, QA, client approval.</li>
+          <li>Claude Code writes the code; I own architecture, review and taste. Client feedback becomes a new build within hours.</li>
+          <li>TypeScript with Three.js (3D, physics) and Pixi.js + Spine; 5 MB builds that pass Facebook and Mintegral validators.</li>
+          <li>Built internal tools with AI: a device wall that previews a build on 11 screens, a local voice-over pipeline with voice cloning in 23 languages.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Founder, Solo Developer <span><i class="sep"></i>Sleep-Secret</span></h3>
+          <span class="when">Oct 2024 - Jan 2026</span>
+        </div>
+        <ul>
+          <li>Took Harmony: Baby Tracker from competitor research to App Store and Google Play alone; now rebuilding it with AI as Verse (below).</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Gamification Designer <span><i class="sep"></i>Betera</span></h3>
+          <span class="when">Feb 2024 - Sep 2024</span>
+        </div>
+        <ul>
+          <li>Points-based reward economy for a casino and sports betting platform: missions, levels, reward shop, tournaments, 5-year user lifecycle model.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Game Producer / Product Owner <span><i class="sep"></i>Wonder Games</span></h3>
+          <span class="when">Jan 2022 - Feb 2024</span>
+        </div>
+        <ul>
+          <li>Led 24 game projects end to end with cross-functional teams of developers, artists and designers.</li>
+          <li>Grew retention and monetization through analytics and A/B tests.</li>
+        </ul>
+      </article>
+
+      <p class="earlier"><b>Earlier, 2015 - 2021:</b> Game Designer / Product Owner at Hypernova Games, Lion Studios, Axe Stone and TenLetters. Core mechanics, progression, monetization, hands-on Unity scenes, UI/UX and art.</p>
+    </section>
+
+    <section>
+      <h2>AI products, built solo</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Filin AI <span><i class="sep"></i>full-stack RAG chatbot SaaS</span></h3>
+          <span class="when links"><a href="https://filin.netlify.app/">filin.netlify.app</a></span>
+        </div>
+        <ul>
+          <li>Upload PDF, DOCX or TXT and get a support bot that answers from your documents; embed it on any site with one line.</li>
+          <li>Multi-tenant workspaces, chat history, usage metering, paid plans on Stripe.</li>
+        </ul>
+        <p class="stack"><b>Stack</b> Next.js, React, TypeScript, Supabase Postgres + pgvector, Gemini embeddings with HNSW search, Stripe</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Verse <span><i class="sep"></i>AI baby tracker, iOS and Android</span></h3>
+          <span class="when soon">Release coming soon</span>
+        </div>
+        <ul>
+          <li>Keeps the child's whole life history; an AI assistant on Gemini answers from it and talks to doctors in their language.</li>
+          <li>Sleep schedule that adapts to the child's age from birth (806 patterns), 16 languages, Firebase sync with App Check.</li>
+          <li>First version, Harmony: several thousand dollars in year one at $20 a month.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Super Marble Race <span><i class="sep"></i>mobile game</span></h3>
+          <span class="when links"><a href="https://apps.apple.com/us/app/super-marble-race/id6766269437">App Store</a> <i class="sep"></i> <a href="https://play.google.com/store/apps/details?id=com.filin.smr">Google Play</a></span>
+        </div>
+        <ul>
+          <li>Physics racing with a battle pass, IAP shop, real-time leaderboard and custom 3D marble machines; code, art, balance and release done alone.</li>
+        </ul>
+      </article>
+    </section>
+  </div>
   <aside class="rail">
     <div class="faceoff">
       <img src="avatar.jpg" alt="Portrait of Egor Filin">
@@ -249,8 +353,8 @@
     <section>
       <h2>Skills</h2>
       <div class="skills">
-        <div><h3>AI</h3><p>Claude Code daily, LLM APIs (Gemini), RAG, embeddings and vector search, context design, AI images, 3D and voice</p></div>
-        <div><h3>Web</h3><p>TypeScript, Next.js, React, Tailwind, Supabase / Postgres + pgvector, Stripe</p></div>
+        <div><h3>AI</h3><p>Claude Code in VS Code daily (agentic coding), LLM API integration (Gemini), RAG, embeddings and vector search, context design, AI images, 3D and voice</p></div>
+        <div><h3>Full-stack web</h3><p>TypeScript, Next.js, React, Tailwind, Supabase / Postgres + pgvector, Stripe</p></div>
         <div><h3>Games and interactive</h3><p>Three.js, Pixi.js + Spine, Unity / C#, Firebase, Git, GitHub Actions</p></div>
         <div><h3>Product and craft</h3><p>End-to-end ownership, UX/UI, analytics and A/B tests, monetization, Blender, Photoshop</p></div>
       </div>
@@ -258,107 +362,6 @@
 
     <p class="office"><strong>Off the ice:</strong> former professional hockey player. <a href="https://www.eliteprospects.com/player/49107/yegor-filin">Elite Prospects</a></p>
   </aside>
-
-  <div class="main">
-    <header>
-      <h1 class="name">Egor Filin</h1>
-      <p class="role">AI-Native Technical Generalist<i>·</i>Senior Game Designer<i>·</i>Product Owner</p>
-      <p class="summary"><strong>Senior game designer and product owner</strong> who takes games and products from idea to release. AI-first since ChatGPT launched in 2022, <strong>Claude Code every day for 2+ years</strong>. 10+ years in game dev, 100+ games and concepts, 50+ playable ads at Sett, and three AI products built and launched solo, including a RAG SaaS on Next.js and Postgres.</p>
-      <a class="folio" href="https://egorfilin.github.io/portfolio/">
-        <span><b>Portfolio</b>games, apps and AI products with video</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-    </header>
-
-    <section>
-      <h2>Experience</h2>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">AI Technical Generalist <span>· Sett</span></h3>
-          <span class="when">Mar 2026 - present · Remote</span>
-        </div>
-        <p class="lede">Playable ads (interactive HTML5 games) for top mobile and social casino publishers.</p>
-        <ul>
-          <li>Ship 50+ playables end to end: brief, gameplay, art, code, QA, client approval.</li>
-          <li>Claude Code writes the code; I own architecture, review and taste. Client feedback becomes a new build within hours.</li>
-          <li>TypeScript with Three.js (3D, physics) and Pixi.js + Spine; 5 MB builds that pass Facebook and Mintegral validators.</li>
-          <li>Built internal tools with AI: a device wall that previews a build on 11 screens, a local voice-over pipeline with voice cloning in 23 languages.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">Founder, Solo Developer <span>· Sleep-Secret</span></h3>
-          <span class="when">Oct 2024 - Jan 2026</span>
-        </div>
-        <ul>
-          <li>Took Harmony: Baby Tracker from competitor research to App Store and Google Play alone; now rebuilding it with AI as Verse (below).</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">Gamification Designer <span>· Betera</span></h3>
-          <span class="when">Feb 2024 - Sep 2024</span>
-        </div>
-        <ul>
-          <li>Points-based reward economy for a casino and sports betting platform: missions, levels, reward shop, tournaments, 5-year user lifecycle model.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">Game Producer / Product Owner <span>· Wonder Games</span></h3>
-          <span class="when">Jan 2022 - Feb 2024</span>
-        </div>
-        <ul>
-          <li>Led 24 game projects end to end with cross-functional teams of developers, artists and designers.</li>
-          <li>Grew retention and monetization through analytics and A/B tests.</li>
-        </ul>
-      </article>
-
-      <p class="earlier"><b>Earlier, 2015 - 2021:</b> Game Designer / Product Owner at Hypernova Games, Lion Studios, Axe Stone and TenLetters. Core mechanics, progression, monetization, hands-on Unity scenes, UI/UX and art.</p>
-    </section>
-
-    <section>
-      <h2>AI products, built solo</h2>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">Filin AI <span>· RAG chatbot SaaS</span></h3>
-          <span class="when links"><a href="https://filin.netlify.app/">filin.netlify.app</a></span>
-        </div>
-        <ul>
-          <li>Upload PDF, DOCX or TXT and get a support bot that answers from your documents; embed it on any site with one line.</li>
-          <li>Multi-tenant workspaces, chat history, usage metering, paid plans on Stripe.</li>
-        </ul>
-        <p class="stack"><b>Stack</b> Next.js, React, TypeScript, Supabase Postgres + pgvector, Gemini embeddings with HNSW search, Stripe</p>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">Verse <span>· AI baby tracker, iOS and Android</span></h3>
-          <span class="when soon">Release coming soon</span>
-        </div>
-        <ul>
-          <li>Keeps the child's whole life history; an AI assistant on Gemini answers from it and talks to doctors in their language.</li>
-          <li>Sleep schedule that adapts to the child's age from birth (806 patterns), 16 languages, Firebase sync with App Check.</li>
-          <li>First version, Harmony: several thousand dollars in year one at $20 a month.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="job-head">
-          <h3 class="job-title">Super Marble Race <span>· mobile game</span></h3>
-          <span class="when links"><a href="https://apps.apple.com/us/app/super-marble-race/id6766269437">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.filin.smr">Google Play</a></span>
-        </div>
-        <ul>
-          <li>Physics racing with a battle pass, IAP shop, real-time leaderboard and custom 3D marble machines; code, art, balance and release done alone.</li>
-        </ul>
-      </article>
-    </section>
-  </div>
 </main>
 
 </body>
