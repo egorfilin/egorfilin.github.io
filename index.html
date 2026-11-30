@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egor Filin - AI-Native Technical Generalist</title>
+<meta name="description" content="Egor Filin ships products end to end with AI: idea, design, code, release. Playables at Sett, Filin AI, Harmony Baby Tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #f3f7fa;
+    --ice-deep: #e6eef4;
+    --ink: #0c1a2a;
+    --ink-soft: #46586b;
+    --rink: #1846c4;
+    --goal: #d42a2f;
+    --hair: #c9d6e2;
+    --page: #dfe7ee;
+    --display: "Archivo", system-ui, sans-serif;
+    --text: "Hanken Grotesk", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 9pt;
+    line-height: 1.38;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--rink); color: #fff; }
+  a { color: inherit; text-decoration-color: var(--hair); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--rink); text-decoration-color: currentColor; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--rink); outline-offset: 2px; border-radius: 2px; }
+
+  /* web toolbar */
+  .bar {
+    max-width: 210mm; margin: 28px auto 14px; padding: 0 2px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: var(--display); font-size: 13px;
+  }
+  .bar span { color: var(--ink-soft); font-stretch: 110%; }
+  .bar .btn {
+    font-weight: 700; font-stretch: 112%; letter-spacing: .02em; text-decoration: none;
+    color: #fff; background: var(--ink); border-radius: 999px;
+    padding: 10px 18px; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 6px 16px -8px rgba(12, 26, 42, .6);
+    transition: background .2s, transform .2s;
+  }
+  .bar .btn:hover { color: #fff; background: var(--rink); transform: translateY(-1px); }
+  .bar svg { width: 15px; height: 15px; }
+
+  /* the sheet */
+  .sheet {
+    width: 210mm; height: 297mm; margin: 0 auto 40px;
+    background: var(--ice);
+    display: grid; grid-template-columns: 64mm 1fr;
+    box-shadow: 0 24px 60px -30px rgba(12, 26, 42, .45);
+    overflow: hidden; position: relative;
+  }
+
+  /* left rail */
+  .rail {
+    background: var(--ice-deep);
+    border-right: 3px solid var(--rink);
+    padding: 11mm 7mm 9mm 8mm;
+    display: flex; flex-direction: column; gap: 6.2mm;
+  }
+  .faceoff { position: relative; width: 44mm; height: 44mm; margin: 0 auto 1mm; }
+  .faceoff img {
+    position: absolute; inset: 5.2mm; width: calc(100% - 10.4mm); height: calc(100% - 10.4mm);
+    border-radius: 50%; object-fit: cover; background: #9aa3ab;
+  }
+  .faceoff svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .faceoff .ring { fill: none; stroke: var(--goal); stroke-width: 1.6; }
+  .faceoff .hash { stroke: var(--goal); stroke-width: 1.6; stroke-linecap: butt; }
+
+  .rail h2, .main h2 {
+    font-family: var(--display); font-weight: 800; font-stretch: 118%;
+    font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 2.4mm;
+  }
+  .rail h2 { color: var(--rink); }
+
+  .contact { list-style: none; display: grid; gap: 1.9mm; font-size: 8.4pt; }
+  .contact li { display: grid; grid-template-columns: 4.2mm 1fr; align-items: center; gap: 2mm; }
+  .contact svg { width: 3.6mm; height: 3.6mm; stroke: var(--rink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .contact a { text-decoration: none; overflow-wrap: anywhere; }
+  .contact a:hover { text-decoration: underline; }
+
+  .results { list-style: none; display: grid; gap: 2.2mm; }
+  .results li { display: grid; grid-template-columns: 13mm 1fr; align-items: baseline; gap: 1.5mm; font-size: 8.3pt; color: var(--ink-soft); line-height: 1.3; }
+  .results b { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 11pt; color: var(--ink); letter-spacing: -.01em; }
+
+  .skills { display: grid; gap: 2.4mm; font-size: 8.2pt; }
+  .skills h3 { font-family: var(--display); font-weight: 700; font-stretch: 110%; font-size: 8pt; color: var(--ink); margin-bottom: .6mm; }
+  .skills p { color: var(--ink-soft); line-height: 1.35; }
+
+  .office { margin-top: auto; font-size: 8.2pt; color: var(--ink-soft); line-height: 1.35; }
+  .office strong { color: var(--ink); font-weight: 600; }
+
+  /* main column */
+  .main { padding: 11mm 10mm 9mm 9mm; display: flex; flex-direction: column; gap: 5.4mm; min-width: 0; }
+  .name {
+    font-family: var(--display); font-weight: 900; font-stretch: 125%;
+    font-size: 31pt; line-height: .95; letter-spacing: -.015em; color: var(--ink);
+  }
+  .role {
+    margin-top: 2.4mm; font-family: var(--display); font-weight: 600; font-stretch: 100%;
+    font-size: 10pt; color: var(--rink); letter-spacing: 0; white-space: nowrap;
+  }
+  .role i { font-style: normal; color: var(--goal); padding: 0 1.2mm; }
+  .summary { margin-top: 3.2mm; font-size: 9.4pt; line-height: 1.45; max-width: 64ch; }
+  .summary strong { font-weight: 650; }
+
+  .folio {
+    margin-top: 3.6mm; display: inline-flex; align-items: center; gap: 2.6mm;
+    padding: 1.7mm 2.4mm 1.7mm 3.4mm; border-radius: 999px;
+    background: var(--rink); color: #fff; text-decoration: none;
+    font-size: 8.4pt; box-shadow: 0 4px 12px -6px rgba(24, 70, 196, .7);
+    transition: background .2s;
+  }
+  .folio b { font-family: var(--display); font-weight: 800; font-stretch: 115%; letter-spacing: .03em; margin-right: 1.8mm; }
+  .folio span { color: #dbe5ff; }
+  .folio b { color: #fff; }
+  .folio svg { width: 3.4mm; height: 3.4mm; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .folio:hover { color: #fff; background: var(--ink); }
+
+  .main h2 { display: flex; align-items: center; gap: 3mm; }
+  .main h2::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+
+  .job + .job { margin-top: 3.3mm; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .job-title { font-family: var(--display); font-weight: 750; font-stretch: 105%; font-size: 9.6pt; color: var(--ink); }
+  .job-title span { font-weight: 500; color: var(--ink-soft); }
+  .when { font-family: var(--display); font-stretch: 100%; font-size: 7.8pt; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+  .lede { color: var(--ink-soft); font-size: 8.5pt; margin-top: .5mm; }
+  .job ul { margin-top: 1.2mm; padding-left: 3.6mm; display: grid; gap: .8mm; }
+  .job li { padding-left: .6mm; }
+  .job li::marker { color: var(--rink); }
+  .stack { margin-top: 1mm; font-size: 8pt; color: var(--ink-soft); }
+  .stack b { font-weight: 600; color: var(--rink); }
+  .links { font-size: 8pt; font-weight: 600; }
+  .links a { color: var(--rink); }
+
+  .earlier { font-size: 8.6pt; color: var(--ink-soft); margin-top: 3mm; }
+  .earlier b { color: var(--ink); font-weight: 600; }
+
+  /* one authored moment: the face-off circle draws in */
+  @media (prefers-reduced-motion: no-preference) {
+    @media screen {
+      .faceoff .ring { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 1.1s cubic-bezier(.16, 1, .3, 1) .15s forwards; }
+      .faceoff .hash { opacity: 0; animation: fade .5s ease-out 1s forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes fade { to { opacity: 1; } }
+    }
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: var(--ice); }
+    .bar { display: none; }
+    .sheet { margin: 0; box-shadow: none; }
+    a { text-decoration: none; }
+  }
+
+  @media screen and (max-width: 820px) {
+    body { font-size: 15px; }
+    .bar { margin: 16px 16px 12px; }
+    .bar span { display: none; }
+    .sheet { width: auto; height: auto; margin: 0 0 24px; grid-template-columns: minmax(0, 1fr); box-shadow: none; }
+    .rail, .main { min-width: 0; }
+    .rail { display: contents; }
+    .faceoff { order: 0; margin: 12px auto 4px; }
+    .main { order: 1; padding: 20px 16px 32px; gap: 26px; }
+    .rail > section, .rail > .office { order: 2; background: var(--ice-deep); padding: 0 16px 24px; }
+    .rail > section:first-of-type { border-top: 3px solid var(--rink); padding-top: 28px; }
+    .rail > .office { padding-bottom: 36px; }
+    .rail h2, .main h2 { font-size: 13px; margin-bottom: 10px; }
+    .name { font-size: 40px; }
+    .role { font-size: 15px; margin-top: 10px; white-space: normal; }
+    .summary { font-size: 16px; }
+    .folio { margin-top: 16px; font-size: 14px; padding: 9px 12px 9px 16px; gap: 10px; }
+    .folio svg { width: 16px; height: 16px; }
+    .contact, .results li, .skills, .office, .lede, .stack, .links, .earlier, .when { font-size: 14px; }
+    .job-title { font-size: 15px; }
+    .job-head { flex-direction: column; gap: 2px; }
+    .job + .job { margin-top: 18px; }
+    .job ul { gap: 6px; padding-left: 18px; }
+    .results li { grid-template-columns: 64px 1fr; }
+    .results b { font-size: 18px; }
+    .contact li { grid-template-columns: 20px 1fr; gap: 10px; }
+    .contact svg { width: 17px; height: 17px; }
+    .faceoff { width: 190px; height: 190px; }
+    .faceoff img { inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span>Egor Filin · CV</span>
+  <a class="btn" href="Egor_Filin_CV.pdf" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    Download PDF
+  </a>
+</div>
+
+<main class="sheet">
+  <aside class="rail">
+    <div class="faceoff">
+      <img src="avatar.jpg" alt="Portrait of Egor Filin">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring" cx="60" cy="60" r="54"/>
+        <line class="hash" x1="-1" y1="51" x2="6.75" y2="51"/>
+        <line class="hash" x1="-1" y1="69" x2="6.75" y2="69"/>
+        <line class="hash" x1="113.25" y1="51" x2="121" y2="51"/>
+        <line class="hash" x1="113.25" y1="69" x2="121" y2="69"/>
+      </svg>
+    </div>
+
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><a href="https://t.me/FGB10">t.me/FGB10</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><a href="mailto:egorishef10@gmail.com">egorishef10@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/in/egor-filin-39a52aa8">in/egor-filin-39a52aa8</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+375259658060">+375 25 965-80-60</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Key results</h2>
+      <ul class="results">
+        <li><b>70M+</b><span>combined installs across games I worked on</span></li>
+        <li><b>50+</b><span>playable ads shipped end to end at Sett</span></li>
+        <li><b>100+</b><span>game concepts and games designed</span></li>
+        <li><b>3</b><span>AI products built and launched solo</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>AI</h3><p>Claude Code daily, LLM APIs (Gemini), RAG, embeddings and vector search, context design, AI images, 3D and voice</p></div>
+        <div><h3>Web</h3><p>TypeScript, Next.js, React, Tailwind, Supabase / Postgres + pgvector, Stripe</p></div>
+        <div><h3>Games and interactive</h3><p>Three.js, Pixi.js + Spine, Unity / C#, Firebase, Git, GitHub Actions</p></div>
+        <div><h3>Product and craft</h3><p>End-to-end ownership, UX/UI, analytics and A/B tests, monetization, Blender, Photoshop</p></div>
+      </div>
+    </section>
+
+    <p class="office"><strong>Off the ice:</strong> former professional hockey player. <a href="https://www.eliteprospects.com/player/49107/yegor-filin">Elite Prospects</a></p>
+  </aside>
+
+  <div class="main">
+    <header>
+      <h1 class="name">Egor Filin</h1>
+      <p class="role">AI-Native Technical Generalist<i>·</i>Senior Game Designer<i>·</i>Product Owner</p>
+      <p class="summary"><strong>Senior game designer and product owner</strong> who takes games and products from idea to release. AI-first since ChatGPT launched in 2022, <strong>Claude Code every day for 2+ years</strong>. 10+ years in game dev, 100+ games and concepts, 50+ playable ads at Sett, and three AI products built and launched solo, including a RAG SaaS on Next.js and Postgres.</p>
+      <a class="folio" href="https://egor-filin.my.canva.site/egorfilin">
+        <span><b>Portfolio</b>playables, games and apps with video</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">AI Technical Generalist <span>· Sett</span></h3>
+          <span class="when">Mar 2026 - present · Remote</span>
+        </div>
+        <p class="lede">Playable ads (interactive HTML5 games) for top mobile and social casino publishers.</p>
+        <ul>
+          <li>Ship 50+ playables end to end: brief, gameplay, art, code, QA, client approval.</li>
+          <li>Claude Code writes the code; I own architecture, review and taste. Client feedback becomes a new build within hours.</li>
+          <li>TypeScript with Three.js (3D, physics) and Pixi.js + Spine; 5 MB builds that pass Facebook and Mintegral validators.</li>
+          <li>Built internal tools with AI: a device wall that previews a build on 11 screens, a local voice-over pipeline with voice cloning in 23 languages.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Founder, Solo Developer <span>· Sleep-Secret</span></h3>
+          <span class="when">Oct 2024 - Jan 2026</span>
+        </div>
+        <ul>
+          <li>Took Harmony: Baby Tracker from competitor research to App Store and Google Play alone, and keep evolving it with AI (below).</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Gamification Designer <span>· Betera</span></h3>
+          <span class="when">Feb 2024 - Sep 2024</span>
+        </div>
+        <ul>
+          <li>Points-based reward economy for a casino and sports betting platform: missions, levels, reward shop, tournaments, 5-year user lifecycle model.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Game Producer / Product Owner <span>· Wonder Games</span></h3>
+          <span class="when">Jan 2022 - Feb 2024</span>
+        </div>
+        <ul>
+          <li>Led 24 game projects end to end with cross-functional teams of developers, artists and designers.</li>
+          <li>Grew retention and monetization through analytics and A/B tests.</li>
+        </ul>
+      </article>
+
+      <p class="earlier"><b>Earlier, 2015 - 2021:</b> Game Designer / Product Owner at Hypernova Games, Lion Studios, Axe Stone and TenLetters. Core mechanics, progression, monetization, hands-on Unity scenes, UI/UX and art.</p>
+    </section>
+
+    <section>
+      <h2>AI products, built solo</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Filin AI <span>· RAG chatbot SaaS</span></h3>
+          <span class="when links"><a href="https://filin.netlify.app/">filin.netlify.app</a></span>
+        </div>
+        <ul>
+          <li>Upload PDF, DOCX or TXT and get a support bot that answers from your documents; embed it on any site with one line.</li>
+          <li>Multi-tenant workspaces, chat history, usage metering, paid plans on Stripe.</li>
+        </ul>
+        <p class="stack"><b>Stack</b> Next.js, React, TypeScript, Supabase Postgres + pgvector, Gemini embeddings with HNSW search, Stripe</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Harmony: Baby Tracker <span>· AI sleep and care app</span></h3>
+          <span class="when">iOS and Android</span>
+        </div>
+        <ul>
+          <li>AI assistant on Gemini, grounded in the family's own records and sleep plan; doctor summaries in any language.</li>
+          <li>Predictive sleep engine with 806 patterns, 16 languages, Firebase cloud sync secured with App Check.</li>
+          <li>Several thousand dollars of revenue in year one at $20 a month, no marketing.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3 class="job-title">Super Marble Race <span>· mobile game</span></h3>
+          <span class="when links"><a href="https://egor-filin.my.canva.site/egorfilin">iOS and Android</a></span>
+        </div>
+        <ul>
+          <li>Physics racing with a battle pass, IAP shop, real-time leaderboard and custom 3D marble machines; code, art, balance and release done alone.</li>
+        </ul>
+      </article>
+    </section>
+  </div>
+</main>
+
+</body>
+</html>
