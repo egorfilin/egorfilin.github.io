@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egor Filin - Portfolio</title>
+<meta name="description" content="Games, apps and AI products by Egor Filin: Super Marble Race, Verse, Filin AI, top-grossing mobile games and 43 gameplay videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #f3f7fa;
+    --ice-deep: #e6eef4;
+    --ink: #0c1a2a;
+    --ink-soft: #46586b;
+    --rink: #1846c4;
+    --goal: #d42a2f;
+    --hair: #c9d6e2;
+    --display: "Archivo", system-ui, sans-serif;
+    --text: "Hanken Grotesk", system-ui, sans-serif;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ice); color: var(--ink); font: 16px/1.5 var(--text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--rink); color: #fff; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--hair); }
+  a:hover { color: var(--rink); text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--rink); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; font-family: var(--display); font-size: 14px; }
+  .back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-stretch: 110%; color: var(--ink-soft); }
+  .back svg, .pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-stretch: 112%; box-shadow: 0 6px 16px -8px rgba(12, 26, 42, .6); transition: background .2s, transform .2s; }
+  .pill:hover { color: #fff; background: var(--rink); transform: translateY(-1px); }
+  .pill.blue { background: var(--rink); }
+  .pill.blue:hover { background: var(--ink); }
+
+  /* hero */
+  .hero { padding: 40px 0 56px; border-bottom: 3px solid var(--rink); }
+  .hero h1 { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(44px, 9vw, 104px); line-height: .9; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--rink); }
+  .hero p { margin-top: 22px; max-width: 60ch; font-size: 19px; color: var(--ink-soft); }
+  .hero p b { color: var(--ink); font-weight: 650; }
+  .jump { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+  .jump a { display: inline-block; padding: 8px 14px; border: 1.5px solid var(--hair); border-radius: 999px; text-decoration: none; font-family: var(--display); font-weight: 650; font-stretch: 108%; font-size: 14px; background: #fff; }
+  .jump a:hover { border-color: var(--rink); }
+
+  section { padding: 64px 0 8px; scroll-margin-top: 16px; }
+  h2 { font-family: var(--display); font-weight: 850; font-stretch: 120%; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -.01em; line-height: 1.05; display: flex; align-items: baseline; gap: 14px; }
+  h2 small { font-size: 15px; font-weight: 600; font-stretch: 100%; color: var(--ink-soft); letter-spacing: 0; }
+  .lead { margin-top: 10px; color: var(--ink-soft); max-width: 62ch; }
+
+  /* feature rows */
+  .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--hair); margin-top: 28px; }
+  .feature + .feature { margin-top: 0; }
+  .feature h3 { font-family: var(--display); font-weight: 800; font-stretch: 115%; font-size: 26px; line-height: 1.1; }
+  .feature .kind { display: block; margin-top: 6px; font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--rink); }
+  .feature .kind.soon { color: var(--goal); }
+  .feature p { margin-top: 14px; color: var(--ink-soft); }
+  .feature ul { margin-top: 14px; padding-left: 18px; display: grid; gap: 6px; }
+  .feature li::marker { color: var(--rink); }
+  .feature .stack { margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
+  .feature .stack b { color: var(--rink); font-weight: 600; }
+  .actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .media { display: grid; gap: 16px; align-content: start; }
+  .media.two { grid-template-columns: 1fr 1fr; }
+  .site { display: grid; place-items: center; gap: 14px; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--ink); color: #fff; text-decoration: none; padding: 24px; text-align: center; }
+  .site:hover { color: #fff; background: var(--rink); }
+  .site strong { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(28px, 4vw, 44px); }
+  .site span { color: #b8c8e0; font-size: 15px; }
+
+  /* video tiles */
+  .tile figcaption { margin-top: 8px; font-family: var(--display); font-weight: 650; font-stretch: 105%; font-size: 14px; line-height: 1.3; }
+  .yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: var(--ink); cursor: pointer; box-shadow: 0 10px 24px -18px rgba(12, 26, 42, .7); }
+  .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.16, 1, .3, 1), filter .3s; }
+  .yt:hover img { transform: scale(1.04); filter: brightness(.88); }
+  .play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--rink); display: grid; place-items: center; box-shadow: 0 6px 18px -6px rgba(12, 26, 42, .8); transition: transform .25s cubic-bezier(.16, 1, .3, 1), background .2s; }
+  .play svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+  .yt:hover .play { transform: scale(1.1); background: var(--goal); }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .grid { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 18px; }
+
+  /* hits */
+  .hits { margin-top: 28px; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+  .hit { display: flex; flex-direction: column; height: 100%; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid var(--hair); text-decoration: none; transition: border-color .2s, transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s; }
+  .hit:hover { color: var(--ink); border-color: var(--rink); transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgba(12, 26, 42, .6); }
+  .hit img { width: 72px; height: 72px; border-radius: 18px; }
+  .hit-name { margin-top: 14px; font-family: var(--display); font-weight: 800; font-stretch: 112%; font-size: 17px; line-height: 1.15; }
+  .hit-genre { font-size: 14px; color: var(--ink-soft); }
+  .hit-stats { margin-top: auto; padding-top: 14px; font-size: 14px; color: var(--ink-soft); }
+  .hit-stats b { font-family: var(--display); font-weight: 800; font-stretch: 115%; color: var(--ink); }
+
+  footer { margin-top: 80px; padding: 40px 0 56px; background: var(--ice-deep); border-top: 3px solid var(--rink); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  footer p { font-family: var(--display); font-weight: 800; font-stretch: 120%; font-size: 22px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feature { grid-template-columns: 1fr; gap: 22px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .bar .pill span { display: none; }
+    .hero { padding: 20px 0 40px; }
+    .hero p { font-size: 17px; }
+    section { padding-top: 48px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .hits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .media.two { grid-template-columns: 1fr; }
+    .play { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+    .tile figcaption { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to CV</a>
+    <a class="pill" href="../Egor_Filin_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download CV</span></a>
+  </header>
+
+  <div class="hero">
+    <h1>Egor Filin<br><span>Portfolio</span></h1>
+    <p>Games, apps and AI products I have taken <b>from idea to release</b> over 10+ years: solo AI products, top-grossing mobile games and 43 gameplay videos. Each video loads only when you press play.</p>
+    <ul class="jump">
+      <li><a href="#ai">AI products</a></li>
+      <li><a href="#hits">Top-grossing games</a></li>
+      <li><a href="#gamification">Gamification</a></li>
+      <li><a href="#games">Games and prototypes</a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="ai">
+    <h2>AI products, built solo <small>with Claude Code</small></h2>
+
+    <article class="feature">
+      <div>
+        <h3>Super Marble Race</h3>
+        <span class="kind">Mobile game · iOS and Android</span>
+        <p>A physics racing game I made alone from scratch: code, art, balance, builds and release.</p>
+        <ul>
+          <li>Retention: daily quests, battle pass, trophy road.</li>
+          <li>Monetization: IAP shop, bundles of skins, gloves and sneakers.</li>
+          <li>Real-time leaderboard and custom 3D marble machines as the metagame.</li>
+        </ul>
+        <div class="actions">
+          <a class="pill blue" href="https://apps.apple.com/us/app/super-marble-race/id6766269437">App Store</a>
+          <a class="pill" href="https://play.google.com/store/apps/details?id=com.filin.smr">Google Play</a>
+        </div>
+      </div>
+      <div class="media two">
+        <figure class="tile wide"><button class="yt" type="button" data-id="-67CUQ9fF6w" aria-label="Play video: Gameplay and UI"><img src="https://i.ytimg.com/vi/-67CUQ9fF6w/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Gameplay and UI</figcaption></figure>
+        <figure class="tile wide"><button class="yt" type="button" data-id="61_chh8qW8I" aria-label="Play video: Marble Machines metagame"><img src="https://i.ytimg.com/vi/61_chh8qW8I/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Marble Machines metagame</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Verse</h3>
+        <span class="kind soon">AI baby tracker · release coming soon</span>
+        <p>The next version of Harmony Baby Tracker, rebuilt around AI.</p>
+        <ul>
+          <li>Keeps the child's whole life history; the AI assistant answers from it and talks to doctors in their language.</li>
+          <li>Sleep schedule that adapts to the child's age from birth, 806 patterns, 16 languages.</li>
+          <li>The first version earned several thousand dollars in year one at $20 a month.</li>
+        </ul>
+        <p class="stack"><b>Stack</b> Unity, C#, Gemini via Firebase AI Logic, Firebase sync and App Check</p>
+      </div>
+      <div class="media">
+        <figure class="tile wide"><button class="yt" type="button" data-id="hX8gnyw5EEQ" aria-label="Play video: Harmony, the first version"><img src="https://i.ytimg.com/vi/hX8gnyw5EEQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Harmony, the first version</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Filin AI</h3>
+        <span class="kind">RAG chatbot SaaS · web</span>
+        <p>Upload PDF, DOCX or TXT and get a support bot that answers from your documents. Embed it on any site with one line.</p>
+        <ul>
+          <li>Multi-tenant workspaces, chat history, usage metering.</li>
+          <li>Free, Pro and Business plans on Stripe.</li>
+        </ul>
+        <p class="stack"><b>Stack</b> Next.js, React, TypeScript, Supabase Postgres + pgvector, Gemini embeddings with HNSW search, Stripe</p>
+      </div>
+      <div class="media">
+        <a class="site" href="https://filin.netlify.app/"><strong>Filin AI</strong><span>Open filin.netlify.app</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section id="hits">
+    <h2>Top-grossing games <small>I worked on</small></h2>
+    <p class="lead">Mobile hits I worked on, published by SayGames.</p>
+    <ul class="hits">
+<li><a class="hit" href="https://apps.apple.com/us/app/dreamdale-fairy-adventure/id1517564300"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d1/61/0a/d1610a42-b537-05a2-3d01-e1828111d8ae/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" loading="lazy" width="128" height="128"><span class="hit-name">Dreamdale</span><span class="hit-genre">Fairy adventure</span><span class="hit-stats"><b>20M+</b> downloads<br><b>> $10M</b> revenue</span></a></li>
+<li><a class="hit" href="https://apps.apple.com/us/app/rage-road-car-shooting/id1505744884"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cb/0a/81/cb0a81a3-a289-e4a0-558a-14d5fb5f49a8/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" loading="lazy" width="128" height="128"><span class="hit-name">Rage Road</span><span class="hit-genre">Car shooting</span><span class="hit-stats"><b>20M+</b> downloads<br><b>> $500K</b> revenue</span></a></li>
+<li><a class="hit" href="https://apps.apple.com/us/app/staff-job-life-simulator/id1515453678"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1b/c2/b7/1bc2b7c0-1efe-acb9-62ef-9473d57ea35f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" loading="lazy" width="128" height="128"><span class="hit-name">Staff!</span><span class="hit-genre">Job and life simulator</span><span class="hit-stats"><b>20M+</b> downloads<br><b>> $200K</b> revenue</span></a></li>
+<li><a class="hit" href="https://apps.apple.com/us/app/mini-market-cooking-game/id1522440978"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/0e/95/8d0e95d7-29ec-a2a2-5e8d-cc9b43ec7521/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" loading="lazy" width="128" height="128"><span class="hit-name">Mini Market</span><span class="hit-genre">Cooking game</span><span class="hit-stats"><b>20M+</b> downloads<br><b>> $20K</b> revenue</span></a></li>
+<li><a class="hit" href="https://apps.apple.com/us/app/merge-animals-3d-mutant-race/id1591653599"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c3/69/c3/c369c3ab-56e6-f837-5c2c-02da5bc8a9d9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg" alt="" loading="lazy" width="128" height="128"><span class="hit-name">Merge Animals 3D</span><span class="hit-genre">Mutant race</span><span class="hit-stats"><b>50M+</b> downloads<br><b>< $5K</b> revenue</span></a></li>
+    </ul>
+  </section>
+
+  <section id="gamification">
+    <h2>Gamification <small>Betera</small></h2>
+    <article class="feature">
+      <div>
+        <p>A points-based reward economy for an online casino and sports betting platform, built on competitor research and a 5-year user lifecycle model.</p>
+        <ul>
+          <li>Mini games, advent calendar, badges and levels.</li>
+          <li>Bonuses, tournaments and a reward shop.</li>
+          <li>Daily, weekly and monthly missions.</li>
+        </ul>
+      </div>
+      <div class="media">
+        <figure class="tile wide"><button class="yt" type="button" data-id="Rs4SI5qp9eI" aria-label="Play video: Betera gamification"><img src="https://i.ytimg.com/vi/Rs4SI5qp9eI/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Betera gamification</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="games">
+    <h2>Games and prototypes <small>43 videos</small></h2>
+    <p class="lead">Level design, core mechanics, UI/UX, animation and VFX from my studio years, from first prototypes to released games.</p>
+    <div class="grid">
+<figure class="tile"><button class="yt" type="button" data-id="0Ln8MCtVSh4" aria-label="Play video: Richmond Footage 2"><img src="https://i.ytimg.com/vi/0Ln8MCtVSh4/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Richmond Footage 2</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="D_lU7SXi65U" aria-label="Play video: Royal Puzzle"><img src="https://i.ytimg.com/vi/D_lU7SXi65U/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Royal Puzzle</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="0wqwdkQbOO0" aria-label="Play video: Z Crowd"><img src="https://i.ytimg.com/vi/0wqwdkQbOO0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Z Crowd</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="pg99Yw3-EWM" aria-label="Play video: Coloring Balls"><img src="https://i.ytimg.com/vi/pg99Yw3-EWM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Coloring Balls</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="ttubkf43AFE" aria-label="Play video: Mile High Pinball"><img src="https://i.ytimg.com/vi/ttubkf43AFE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Mile High Pinball</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="QriZdabk2PQ" aria-label="Play video: Planet Delivery"><img src="https://i.ytimg.com/vi/QriZdabk2PQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Planet Delivery</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="9EKD524octE" aria-label="Play video: Jumping Doll"><img src="https://i.ytimg.com/vi/9EKD524octE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Jumping Doll</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="jUttG-Xe984" aria-label="Play video: Hole Master"><img src="https://i.ytimg.com/vi/jUttG-Xe984/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Hole Master</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="UGFlVdBNvlY" aria-label="Play video: Rex Runner"><img src="https://i.ytimg.com/vi/UGFlVdBNvlY/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Rex Runner</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="qVrGPcLGjkA" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/qVrGPcLGjkA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="ceTXuLC5W_Y" aria-label="Play video: Mech War: Robot Army"><img src="https://i.ytimg.com/vi/ceTXuLC5W_Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Mech War: Robot Army</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="JLysdVDTgag" aria-label="Play video: Bears VS Monsters"><img src="https://i.ytimg.com/vi/JLysdVDTgag/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Bears VS Monsters</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="4Q5mcKgoHNI" aria-label="Play video: Lady Wonder"><img src="https://i.ytimg.com/vi/4Q5mcKgoHNI/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Lady Wonder</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="EzxSHHr_QdU" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/EzxSHHr_QdU/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="_Rgp9iOxu_c" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/_Rgp9iOxu_c/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="Ik120tv78G0" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/Ik120tv78G0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="ucVmU3G71Xs" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/ucVmU3G71Xs/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="sfgMlr66HLc" aria-label="Play video: Robot arm levels"><img src="https://i.ytimg.com/vi/sfgMlr66HLc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Robot arm levels</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="4X7t6ciosCo" aria-label="Play video: Rope Jump"><img src="https://i.ytimg.com/vi/4X7t6ciosCo/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Rope Jump</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="9j5k7UJ9QEA" aria-label="Play video: Emoji Word Puzzle"><img src="https://i.ytimg.com/vi/9j5k7UJ9QEA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Emoji Word Puzzle</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="M4q23mOC5RQ" aria-label="Play video: Pentomino: Classic"><img src="https://i.ytimg.com/vi/M4q23mOC5RQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Pentomino: Classic</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="jkknEYk9-Ko" aria-label="Play video: Word to Success"><img src="https://i.ytimg.com/vi/jkknEYk9-Ko/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Word to Success</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="gBRsvpnYuEE" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/gBRsvpnYuEE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="S2f6a0ZY6SM" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/S2f6a0ZY6SM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="Nc7K3Qu6AmA" aria-label="Play video: Rita Rubber"><img src="https://i.ytimg.com/vi/Nc7K3Qu6AmA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Rita Rubber</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="OUSVelNLvjQ" aria-label="Play video: Merge Animals: fighting"><img src="https://i.ytimg.com/vi/OUSVelNLvjQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Merge Animals: fighting</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="nG2p_kwDJr8" aria-label="Play video: Animations and VFX"><img src="https://i.ytimg.com/vi/nG2p_kwDJr8/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Animations and VFX</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="GzcWrocnDEk" aria-label="Play video: UI/UX, animations, game art, VFX"><img src="https://i.ytimg.com/vi/GzcWrocnDEk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>UI/UX, animations, game art, VFX</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="g6xKDBEwH6Q" aria-label="Play video: Test task"><img src="https://i.ytimg.com/vi/g6xKDBEwH6Q/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Test task</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="1p_g2ymqitk" aria-label="Play video: Sharoworld trailer"><img src="https://i.ytimg.com/vi/1p_g2ymqitk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Sharoworld trailer</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="DEhKqYD4igE" aria-label="Play video: Inventory, craft, coins, cooking"><img src="https://i.ytimg.com/vi/DEhKqYD4igE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Inventory, craft, coins, cooking</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="C-NXimIcGsQ" aria-label="Play video: Climbing, shooting"><img src="https://i.ytimg.com/vi/C-NXimIcGsQ/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Climbing, shooting</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="nhuYGhrAenw" aria-label="Play video: Tank Evolution"><img src="https://i.ytimg.com/vi/nhuYGhrAenw/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Tank Evolution</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="sw6sz1a6uhg" aria-label="Play video: Prototype"><img src="https://i.ytimg.com/vi/sw6sz1a6uhg/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Prototype</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="pmH4d_2xU3I" aria-label="Play video: Planet War"><img src="https://i.ytimg.com/vi/pmH4d_2xU3I/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Planet War</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="P0-y7tONuj4" aria-label="Play video: Picture Puzzle"><img src="https://i.ytimg.com/vi/P0-y7tONuj4/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Picture Puzzle</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="PtpQZ625lPk" aria-label="Play video: Math Race"><img src="https://i.ytimg.com/vi/PtpQZ625lPk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Math Race</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="fVu2lUojgfU" aria-label="Play video: Tower Wars"><img src="https://i.ytimg.com/vi/fVu2lUojgfU/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Tower Wars</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="HP5v7BNYmPA" aria-label="Play video: Woodblock Puzzle"><img src="https://i.ytimg.com/vi/HP5v7BNYmPA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Woodblock Puzzle</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="MMX17rCnM_0" aria-label="Play video: Bubble Shooter"><img src="https://i.ytimg.com/vi/MMX17rCnM_0/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Bubble Shooter</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="UZKdccOip8I" aria-label="Play video: Screw"><img src="https://i.ytimg.com/vi/UZKdccOip8I/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Screw</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="doXmgxkWG1w" aria-label="Play video: Screw 3D"><img src="https://i.ytimg.com/vi/doXmgxkWG1w/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Screw 3D</figcaption></figure>
+<figure class="tile"><button class="yt" type="button" data-id="-Ze88PwcU6Y" aria-label="Play video: Bus Sort"><img src="https://i.ytimg.com/vi/-Ze88PwcU6Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><figcaption>Bus Sort</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Let's build something.</p>
+    <nav>
+      <a href="https://t.me/FGB10">Telegram</a>
+      <a href="mailto:egorishef10@gmail.com">egorishef10@gmail.com</a>
+      <a href="https://www.linkedin.com/in/egor-filin-39a52aa8">LinkedIn</a>
+      <a href="../">CV</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button.yt');
+    if (!b) return;
+    var box = document.createElement('div');
+    box.className = 'yt';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0&playsinline=1';
+    f.title = b.getAttribute('aria-label').replace('Play video: ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    b.replaceWith(box);
+    f.focus();
+  });
+</script>
+</body>
+</html>
